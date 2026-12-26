@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18324b" />
+  <title>Personal Development Planner 2027</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">27</div>
+        <div>
+          <strong>My 2027 Planner</strong>
+          <span>Foundation & Exploration</span>
+        </div>
+      </div>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="daily"><span>☀</span> Daily Planner</button>
+        <button class="nav-link" data-view="weekly"><span>▦</span> Weekly Planner</button>
+        <button class="nav-link" data-view="monthly"><span>▤</span> Monthly Planner</button>
+        <button class="nav-link" data-view="quarterly"><span>◷</span> Quarterly Plan</button>
+        <button class="nav-link" data-view="review"><span>✓</span> Progress & Review</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="eyebrow">REMINDER</span>
+        <p>Flexible does not mean careless. Adjust the plan, keep moving.</p>
+      </div>
+      <div class="sidebar-bottom">Your growth, at your pace.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label">PERSONAL SPACE</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="year-pill">2027</span>
+          <button class="icon-button" id="export-btn" title="Unduh cadangan data" aria-label="Unduh cadangan data">↓</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow light">2027 • FOUNDATION & EXPLORATION</p>
+            <h2>Build the Foundation,<br />Explore the Possibilities.</h2>
+            <p>Bangun fondasi yang kuat, kembangkan kemampuan, dan beri ruang untuk mencoba hal baru.</p>
+            <button class="primary-button" data-go="daily">Mulai rencanakan hari ini <span>→</span></button>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="orbit-center">2027</div><i class="dot dot-a"></i><i class="dot dot-b"></i><i class="dot dot-c"></i>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR MAIN DIRECTION</p><h2>Tiga prioritas utama</h2></div>
+          <span class="muted small">Fokus tahun ini</span>
+        </div>
+        <div class="priority-grid">
+          <article class="priority-card">
+            <div class="card-icon blue">01</div><h3>Self-Discipline & Habit</h3>
+            <p>Mengurangi prokrastinasi dan scrolling, serta lebih bertanggung jawab pada tugas pribadi dan rumah.</p>
+          </article>
+          <article class="priority-card">
+            <div class="card-icon teal">02</div><h3>Academic Growth</h3>
+            <p>Memperkuat English dalam empat skills, fondasi akademik, dan mulai mencoba peluang akademik.</p>
+          </article>
+          <article class="priority-card">
+            <div class="card-icon gold">03</div><h3>Spiritual Growth</h3>
+            <p>Menjaga salat wajib, membangun kebiasaan membaca Qur’an, dan bertahap menghidupkan amalan sunnah.</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="section-heading compact"><div><p class="eyebrow">YEARLY ROADMAP</p><h2>Perjalanan 2027</h2></div></div>
+            <div class="roadmap" id="dashboard-roadmap"></div>
+          </section>
+          <section class="panel quote-panel">
+            <p class="eyebrow">PERSONAL MOTTO</p>
+            <blockquote>“Berlelah-lelahlah dalam hal kebaikan. Jangan takut pada proses yang panjang, jangan menyerah hanya karena langkah terasa lambat. Sebab, manisnya hidup terasa setelah perjuangan.”</blockquote>
+            <span class="quote-line"></span>
+            <p class="muted small">Consistency over perfection.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-daily">
+        <div class="intro-row">
+          <div><p class="eyebrow">SMALL STEPS MATTER</p><h2>Daily Planner</h2><p class="muted">Pilih target sesuai kondisi hari ini. Tidak perlu mencentang semuanya.</p></div>
+          <label class="date-control">Tanggal <input type="date" id="daily-date" /></label>
+        </div>
+        <div class="daily-note"><strong>Flexible rule:</strong> Saat jadwal padat, cukup jaga versi minimum. Target tambahan tidak wajib.</div>
+        <div class="three-level-grid">
+          <section class="level-card minimum"><div class="level-label">01 · MINIMUM</div><h3>Hal dasar yang tetap diusahakan</h3><p>Untuk hari yang sibuk atau energi terbatas.</p><div id="minimum-list" class="check-list"></div><form class="add-form" data-list="minimum"><input aria-label="Tambah target minimum" placeholder="Tambah target minimum..." /><button aria-label="Tambah">+</button></form></section>
+          <section class="level-card target"><div class="level-label">02 · TARGET</div><h3>Target utama hari ini</h3><p>Porsi utama pada hari normal.</p><div id="target-list" class="check-list"></div><form class="add-form" data-list="target"><input aria-label="Tambah target utama" placeholder="Tambah target utama..." /><button aria-label="Tambah">+</button></form></section>
+          <section class="level-card additional"><div class="level-label">03 · ADDITIONAL</div><h3>Jika ada waktu dan energi</h3><p>Tambahan, bukan kewajiban.</p><div id="additional-list" class="check-list"></div><form class="add-form" data-list="additional"><input aria-label="Tambah target tambahan" placeholder="Tambah target tambahan..." /><button aria-label="Tambah">+</button></form></section>
+        </div>
+        <section class="panel reflection-panel">
+          <div class="section-heading compact"><div><p class="eyebrow">END-OF-DAY CHECK-IN</p><h2>Refleksi singkat</h2></div></div>
+          <label class="field-label" for="daily-reflection">Apa yang berjalan baik? Apa yang perlu disesuaikan besok?</label>
+          <textarea id="daily-reflection" rows="3" placeholder="Tulis refleksi singkat di sini..."></textarea>
+          <div class="save-row"><span class="save-status" id="daily-save-status">Tersimpan otomatis di browser.</span><button class="secondary-button" id="clear-daily">Kosongkan checklist tanggal ini</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-weekly">
+        <div class="intro-row">
+          <div><p class="eyebrow">PLAN WITH ROOM TO ADJUST</p><h2>Weekly Planner</h2><p class="muted">Tentukan prioritas mingguan, lalu sesuaikan dengan agenda kuliah dan HIMAGRIS.</p></div>
+          <label class="date-control">Minggu mulai <input type="date" id="week-date" /></label>
+        </div>
+        <div class="weekly-grid">
+          <section class="panel"><h3>Top 3 priorities</h3><p class="muted small">Tiga hal terpenting minggu ini.</p><div id="weekly-priorities" class="numbered-inputs"></div></section>
+          <section class="panel"><h3>Agenda yang perlu diantisipasi</h3><p class="muted small">Kuliah, rapat, deadline, kegiatan keluarga, atau agenda lain.</p><textarea id="weekly-agenda" rows="5" placeholder="Contoh: kelas, rapat HIMAGRIS, deadline tugas..."></textarea></section>
+          <section class="panel"><h3>Target minimum</h3><p class="muted small">Apa yang tetap ingin dijaga saat minggu padat?</p><textarea id="weekly-minimum" rows="4" placeholder="Tuliskan versi minimum minggu ini..."></textarea></section>
+          <section class="panel"><h3>Catatan akhir minggu</h3><p class="muted small">Apa yang berjalan baik dan apa yang perlu diubah?</p><textarea id="weekly-reflection" rows="4" placeholder="Tulis evaluasi singkat..."></textarea></section>
+        </div>
+        <div class="save-row"><span class="save-status">Perubahan tersimpan otomatis.</span><button class="secondary-button" id="clear-week">Kosongkan catatan minggu ini</button></div>
+      </section>
+
+      <section class="view" id="view-monthly">
+        <div class="intro-row"><div><p class="eyebrow">12 MONTHS · ONE STEP AT A TIME</p><h2>Monthly Planner</h2><p class="muted">Pilih bulan untuk melihat arah fokus dan menambahkan target bulananmu.</p></div></div>
+        <div class="month-layout">
+          <div class="month-picker" id="month-picker"></div>
+          <section class="panel month-detail">
+            <div class="month-title-row"><div><p class="eyebrow" id="month-quarter">Q1 · BUILDING FOUNDATIONS</p><h2 id="month-name">Januari</h2></div><span class="month-number" id="month-number">01</span></div>
+            <h3>Fokus yang disarankan</h3>
+            <ul id="month-focus" class="focus-list"></ul>
+            <div class="divider"></div>
+            <h3>Target pribadiku bulan ini</h3>
+            <div id="month-task-list" class="check-list"></div>
+            <form class="add-form" id="month-add-form"><input id="month-new-task" placeholder="Tambah target bulanan..." aria-label="Tambah target bulanan" /><button aria-label="Tambah">+</button></form>
+            <label class="field-label" for="month-notes">Catatan / evaluasi bulan ini</label>
+            <textarea id="month-notes" rows="3" placeholder="Apa yang ingin diperhatikan bulan ini?"></textarea>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-quarterly">
+        <div class="intro-row"><div><p class="eyebrow">FOUR CHAPTERS OF 2027</p><h2>Quarterly Plan</h2><p class="muted">Setiap quarter memiliki tema. Urutan ini panduan, bukan deadline yang kaku.</p></div></div>
+        <div class="quarter-grid" id="quarter-grid"></div>
+      </section>
+
+      <section class="view" id="view-review">
+        <div class="intro-row"><div><p class="eyebrow">NOTICE YOUR PROGRESS</p><h2>Progress & Review</h2><p class="muted">Gunakan indikator ini untuk refleksi. Perkembangan tidak harus sempurna atau selalu linear.</p></div></div>
+        <section class="panel progress-panel">
+          <div class="progress-header"><div><h3>Checklist perkembangan 2027</h3><p class="muted small">Tandai saat kamu melihat perkembangan yang nyata.</p></div><div class="progress-number"><strong id="progress-percent">0%</strong><span>tercatat</span></div></div>
+          <div class="progress-track"><div id="progress-fill"></div></div>
+          <div id="indicator-list" class="indicator-list"></div>
+        </section>
+        <section class="panel review-panel">
+          <h3>Quarterly reflection</h3>
+          <p class="muted small">Isi saat akhir Maret, Juni, September, dan Desember.</p>
+          <label class="field-label" for="review-wins">Perkembangan paling berarti</label><textarea id="review-wins" rows="2" placeholder="Apa yang berhasil kamu lakukan?"></textarea>
+          <label class="field-label" for="review-challenges">Tantangan dan penyebabnya</label><textarea id="review-challenges" rows="2" placeholder="Apa yang belum berjalan dan mengapa?"></textarea>
+          <label class="field-label" for="review-next">Penyesuaian quarter berikutnya</label><textarea id="review-next" rows="2" placeholder="Apa yang akan diteruskan, diubah, atau dihentikan?"></textarea>
+          <span class="save-status">Catatan tersimpan otomatis.</span>
+        </section>
+        <div class="data-warning"><strong>Catatan penyimpanan:</strong> Data disimpan di browser/perangkat yang kamu gunakan. Gunakan tombol unduh cadangan secara berkala agar catatan tidak hilang jika data browser dibersihkan.</div>
+      </section>
+
+      <footer class="app-footer">2027 · Learn. Practice. Keep Growing.</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
